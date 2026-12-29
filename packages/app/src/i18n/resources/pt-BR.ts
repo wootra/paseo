@@ -520,6 +520,7 @@ export const ptBR: TranslationResources = {
       next: "Próximo",
       answerPlaceholder: "Digite sua resposta...",
       otherPlaceholder: "Outro...",
+      otherKept: "Este texto foi mantido, mas não será enviado. Edite-o para usá-lo como resposta.",
     },
     waitingOnAgents: "Aguardando agentes",
     agentHeartbeats: {

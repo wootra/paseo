@@ -521,6 +521,7 @@ export const ja: TranslationResources = {
       next: "次へ",
       answerPlaceholder: "回答を入力...",
       otherPlaceholder: "その他...",
+      otherKept: "この文章は保持されますが、送信されません。編集すると回答として使われます。",
     },
     waitingOnAgents: "エージェントを待機中",
     agentHeartbeats: {

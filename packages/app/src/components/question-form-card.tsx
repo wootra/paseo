@@ -305,7 +305,7 @@ interface QuestionOtherInputProps {
   qIndex: number;
   accessibilityLabel: string;
   value: string;
-  /** An option is the answer instead; the text is kept so it can be used again. */
+  /** An option is the answer instead; the text is only kept. */
   isReplaced: boolean;
   placeholder: string;
   isResponding: boolean;
@@ -323,6 +323,8 @@ function QuestionOtherInput({
   onChange,
   onSubmit,
 }: QuestionOtherInputProps) {
+  const { t } = useTranslation();
+  const keptNote = isReplaced && value.trim() ? t("message.question.otherKept") : null;
   const handleChange = useCallback(
     (text: string) => {
       onChange(qIndex, text);
@@ -330,16 +332,18 @@ function QuestionOtherInput({
     [onChange, qIndex],
   );
   return (
-    <FormTextInput
-      accessibilityLabel={accessibilityLabel}
-      placeholder={placeholder}
-      initialValue={value}
-      inputStyle={isReplaced ? styles.replacedOtherInput : undefined}
-      onChangeText={handleChange}
-      onSubmitEditing={onSubmit}
-      editable={!isResponding}
-      blurOnSubmit={false}
-    />
+    <>
+      <FormTextInput
+        accessibilityLabel={keptNote ? `${accessibilityLabel} ${keptNote}` : accessibilityLabel}
+        placeholder={placeholder}
+        initialValue={value}
+        onChangeText={handleChange}
+        onSubmitEditing={onSubmit}
+        editable={!isResponding}
+        blurOnSubmit={false}
+      />
+      {keptNote ? <Text style={styles.otherKeptNote}>{keptNote}</Text> : null}
+    </>
   );
 }
 
@@ -667,8 +671,9 @@ export function QuestionFormCard({
 }
 
 const styles = StyleSheet.create((theme) => ({
-  replacedOtherInput: {
+  otherKeptNote: {
     color: theme.colors.foregroundMuted,
+    fontSize: theme.fontSize.sm,
   },
   container: {
     padding: theme.spacing[3],

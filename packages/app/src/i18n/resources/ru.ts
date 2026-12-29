@@ -526,6 +526,8 @@ export const ru: TranslationResources = {
       next: "Далее",
       answerPlaceholder: "Введите ответ...",
       otherPlaceholder: "Другой ответ...",
+      otherKept:
+        "Этот текст сохранён, но не будет отправлен. Измените его, чтобы использовать как ответ.",
     },
     waitingOnAgents: "Ожидает агентов",
     agentHeartbeats: {

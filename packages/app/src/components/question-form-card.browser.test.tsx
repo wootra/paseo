@@ -76,7 +76,9 @@ function mountCard(question: Record<string, unknown>, following: Record<string, 
 
   const view = within(container);
   const otherInput = () =>
-    view.getByRole<HTMLInputElement>("textbox", { name: String(question.question) });
+    view.getByRole<HTMLInputElement>("textbox", {
+      name: (name) => name.startsWith(String(question.question)),
+    });
   const check = (label: string) =>
     act(() =>
       (
@@ -100,6 +102,8 @@ function mountCard(question: Record<string, unknown>, following: Record<string, 
   };
   return { check, type, otherInput, submit, submittedAnswers, view, onRespond };
 }
+
+const KEPT_NOTE = "This text is kept but won't be sent. Edit it to use it as your answer.";
 
 const multiSelectQuestion = {
   question: "Which fruits do you like?",
@@ -197,12 +201,17 @@ describe("QuestionFormCard other answers", () => {
     const card = mountCard(singleSelectQuestion);
 
     card.type("OpenCode");
-    const answerColor = getComputedStyle(card.otherInput()).color;
-    card.check("Codex");
-    expect(getComputedStyle(card.otherInput()).color).not.toBe(answerColor);
+    expect(card.view.queryByText(KEPT_NOTE)).toBeNull();
+    const textStyle = card.otherInput().getAttribute("class");
 
     card.check("Codex");
-    expect(getComputedStyle(card.otherInput()).color).toBe(answerColor);
+    expect(card.view.queryByText(KEPT_NOTE)).not.toBeNull();
+    expect(card.otherInput().getAttribute("aria-label")).toContain(KEPT_NOTE);
+    // iOS writes the whole text again when its style changes, which breaks IME composition.
+    expect(card.otherInput().getAttribute("class")).toBe(textStyle);
+
+    card.check("Codex");
+    expect(card.view.queryByText(KEPT_NOTE)).toBeNull();
     card.submit();
     expect(card.submittedAnswers()).toEqual({
       Provider: "OpenCode",

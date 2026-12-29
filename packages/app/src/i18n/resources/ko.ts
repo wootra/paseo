@@ -519,6 +519,7 @@ export const ko: TranslationResources = {
       next: "다음",
       answerPlaceholder: "답변을 입력하세요...",
       otherPlaceholder: "기타...",
+      otherKept: "이 글은 보관 중이며 전송되지 않습니다. 수정하면 이 글이 답이 됩니다.",
     },
     waitingOnAgents: "에이전트 대기 중",
     agentHeartbeats: {

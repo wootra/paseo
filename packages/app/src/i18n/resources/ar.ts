@@ -526,6 +526,7 @@ export const ar: TranslationResources = {
       next: "التالي",
       answerPlaceholder: "اكتب إجابتك...",
       otherPlaceholder: "آخر...",
+      otherKept: "هذا النص محفوظ لكنه لن يُرسل. عدّله لاستخدامه كإجابة.",
     },
     waitingOnAgents: "في انتظار الوكلاء",
     agentHeartbeats: {

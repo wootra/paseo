@@ -517,6 +517,7 @@ export const en = {
       next: "Next",
       answerPlaceholder: "Type your answer...",
       otherPlaceholder: "Other...",
+      otherKept: "This text is kept but won't be sent. Edit it to use it as your answer.",
     },
     waitingOnAgents: "Waiting on agents",
     agentHeartbeats: {

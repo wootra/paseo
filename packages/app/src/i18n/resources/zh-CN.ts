@@ -518,6 +518,7 @@ export const zhCN: TranslationResources = {
       next: "下一步",
       answerPlaceholder: "输入你的回答...",
       otherPlaceholder: "其他...",
+      otherKept: "此文本已保留，但不会发送。编辑后将作为你的回答。",
     },
     waitingOnAgents: "正在等待智能体",
     agentHeartbeats: {

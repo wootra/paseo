@@ -522,6 +522,7 @@ export const es: TranslationResources = {
       next: "Siguiente",
       answerPlaceholder: "Escribe tu respuesta...",
       otherPlaceholder: "Otro...",
+      otherKept: "Este texto se conserva, pero no se enviará. Edítalo para usarlo como respuesta.",
     },
     waitingOnAgents: "Esperando a agentes",
     agentHeartbeats: {
